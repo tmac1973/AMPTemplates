@@ -1,0 +1,30 @@
+[
+    {
+        "DisplayName": "World Name",
+        "Category": "Dark Times:nightlight",
+        "Subcategory": "Server:dns:1",
+        "Description": "The world that the server opens. A new name makes a new world, and the old one stays in the folder 'saves'.",
+        "Keywords": "world,name,save",
+        "FieldName": "world",
+        "InputType": "text",
+        "IsFlagArgument": false,
+        "ParamFieldName": "world",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "chicago",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Password",
+        "Category": "Dark Times:nightlight",
+        "Subcategory": "Server:dns:1",
+        "Description": "Players must type this password to join. Use only letters and digits. Without a password, each person who knows the address can join.",
+        "Keywords": "password",
+        "FieldName": "password",
+        "InputType": "Password",
+        "IsFlagArgument": false,
+        "ParamFieldName": "password",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    }
+]
