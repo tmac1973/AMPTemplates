@@ -26,5 +26,65 @@
         "IncludeInCommandLine": false,
         "DefaultValue": "",
         "EnumValues": {}
+    },
+    {
+        "DisplayName": "Admin Console",
+        "Category": "Dark Times:nightlight",
+        "Subcategory": "Server:dns:1",
+        "Description": "The admin of the playtest hub can use the console of the game (the key with ~) on this server. It works only together with a server key, and nobody else gets it.",
+        "Keywords": "console,admin,cheats",
+        "FieldName": "console",
+        "InputType": "checkbox",
+        "IsFlagArgument": false,
+        "ParamFieldName": "console",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "--console"
+        }
+    },
+    {
+        "DisplayName": "Download Key",
+        "Category": "Dark Times:nightlight",
+        "Subcategory": "Playtest Hub:key:2",
+        "Description": "The key of the kind 'download' from the playtest hub. The button Update needs it to fetch the server. The console of AMP can show it during an update, so be careful with pictures of it.",
+        "Keywords": "download,key,hub,update",
+        "FieldName": "DownloadKey",
+        "InputType": "Password",
+        "IsFlagArgument": false,
+        "ParamFieldName": "DownloadKey",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Key",
+        "Category": "Dark Times:nightlight",
+        "Subcategory": "Playtest Hub:key:2",
+        "Description": "The key of the kind 'server' from the playtest hub. With it, each player needs a playtest account. Without it, the server does not use the hub.",
+        "Keywords": "server,key,hub,account",
+        "FieldName": "serverkey",
+        "InputType": "Password",
+        "IsFlagArgument": false,
+        "ParamFieldName": "serverkey",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Public Address",
+        "Category": "Dark Times:nightlight",
+        "Subcategory": "Playtest Hub:key:2",
+        "Description": "The address that players type to join, such as play.example.com or play.example.com:27961. A server with a server key does not start without it.",
+        "Keywords": "address,domain,public,hub",
+        "FieldName": "publicaddress",
+        "InputType": "text",
+        "IsFlagArgument": false,
+        "ParamFieldName": "public-address",
+        "IncludeInCommandLine": true,
+        "SkipIfEmpty": true,
+        "DefaultValue": "",
+        "EnumValues": {}
     }
 ]

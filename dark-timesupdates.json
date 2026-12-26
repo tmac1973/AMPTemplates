@@ -1,5 +1,17 @@
 [
     {
+        "UpdateStageName": "Download from the playtest hub",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://playtest.spronglehump.com/dl/server/{{DownloadKey}}/dark-times.zip",
+        "UpdateSourceArgs": "dark-times.zip",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
         "UpdateStageName": "Set Executable Flag",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "SetExecutableFlag",
