@@ -1,5 +1,14 @@
 [
     {
+        "UpdateStageName": "Show the versions",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\"; have=$(grep -ohE 'DarkTimes.Game/[0-9.]+' dark-times/data_*/DarkTimes.Game.deps.json 2>/dev/null | head -n 1); have=${have#*/}; want=$(wget -qO- -T 15 https://playtest.spronglehump.com/api/v1/games/dark-times/latest | grep -oE '[0-9]+[.][0-9]+[.][0-9]+' | head -n 1); echo \\\"Dark Times: ${have:-no version} is installed, and ${want:-an unknown version} is public on the playtest hub.\\\"; echo \\\"Downloading the server, about 250 MB. The next line comes when this is done.\\\"\"",
+        "ProcessToolOutput": true,
+        "SkipOnFailure": true
+    },
+    {
         "UpdateStageName": "Download from the playtest hub",
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "FetchURL",
@@ -9,6 +18,15 @@
         "UnzipUpdateSource": true,
         "OverwriteExistingFiles": true,
         "DeleteAfterExtract": true,
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Check the version",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\"; have=$(grep -ohE 'DarkTimes.Game/[0-9.]+' dark-times/data_*/DarkTimes.Game.deps.json 2>/dev/null | head -n 1); have=${have#*/}; want=$(wget -qO- -T 15 https://playtest.spronglehump.com/api/v1/games/dark-times/latest | grep -oE '[0-9]+[.][0-9]+[.][0-9]+' | head -n 1); help=\\\"Look at the setting Download Key: it can be empty, wrong or ended.\\\"; if [ -z \\\"$have\\\" ]; then echo \\\"The hub gave no server. $help\\\"; exit 1; fi; if [ -n \\\"$want\\\" ] && [ \\\"$have\\\" != \\\"$want\\\" ]; then echo \\\"The hub gave no new file, so $have is still installed, but $want is public. $help\\\"; exit 1; fi; echo \\\"Dark Times $have is installed. Press Start.\\\"\"",
+        "ProcessToolOutput": true,
         "SkipOnFailure": false
     },
     {
